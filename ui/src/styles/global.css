@@ -1,0 +1,439 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   RAX — Cinematic UI Stylesheet
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-card: rgba(15, 15, 25, 0.85);
+  --bg-glass: rgba(20, 20, 35, 0.6);
+  --border-subtle: rgba(100, 120, 255, 0.08);
+  --text-primary: #e8e8f0;
+  --text-secondary: #8888a8;
+  --text-dim: #555570;
+  --accent-cyan: #00d4ff;
+  --accent-purple: #8855ff;
+  --accent-green: #00ff88;
+  --accent-red: #ff4466;
+  --accent-yellow: #ffaa00;
+  --glow-cyan: 0 0 40px rgba(0, 212, 255, 0.3);
+  --glow-purple: 0 0 40px rgba(136, 85, 255, 0.3);
+  --glow-green: 0 0 40px rgba(0, 255, 136, 0.2);
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── App Shell ───────────────────────────────────────────────────────────── */
+
+.rax-app {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 30%, rgba(20, 20, 50, 1) 0%, var(--bg-primary) 70%);
+}
+
+.rax-hud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 400px;
+  max-height: 90vh;
+  padding: 32px 24px;
+}
+
+/* ── Orb ─────────────────────────────────────────────────────────────────── */
+
+.orb-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orb-glow {
+  position: absolute;
+  width: 140%;
+  height: 140%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.15) 0%, transparent 70%);
+  transition: all 0.6s ease;
+}
+
+.orb-core {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a1a30, #0d0d1a);
+  border: 1.5px solid rgba(0, 212, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.1), inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.orb-inner {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-cyan) 0%, rgba(0, 212, 255, 0.3) 70%);
+  transition: all 0.4s ease;
+}
+
+/* ── Orb States ──────────────────────────────────────────────────────────── */
+
+/* Idle: subtle pulse */
+.orb-idle .orb-inner {
+  animation: idlePulse 3s ease-in-out infinite;
+}
+
+@keyframes idlePulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.1); opacity: 0.9; }
+}
+
+/* Listening: cyan glow expansion */
+.orb-listening .orb-core {
+  border-color: var(--accent-cyan);
+  box-shadow: var(--glow-cyan), inset 0 0 15px rgba(0, 212, 255, 0.1);
+}
+
+.orb-listening .orb-inner {
+  background: radial-gradient(circle, var(--accent-cyan), rgba(0, 212, 255, 0.5));
+  animation: listeningScale 1.2s ease-in-out infinite;
+}
+
+.orb-pulse-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--accent-cyan);
+  animation: pulseRing 1.5s ease-out infinite;
+}
+
+@keyframes listeningScale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Thinking: purple scanning */
+.orb-thinking .orb-core {
+  border-color: var(--accent-purple);
+  box-shadow: var(--glow-purple);
+}
+
+.orb-thinking .orb-inner {
+  background: radial-gradient(circle, var(--accent-purple), rgba(136, 85, 255, 0.4));
+  animation: thinkingSpin 1s linear infinite;
+}
+
+.orb-scan {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--accent-purple);
+  animation: scanRotate 0.8s linear infinite;
+}
+
+@keyframes thinkingSpin {
+  0% { transform: scale(1) rotate(0deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+@keyframes scanRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Acting: green ripple */
+.orb-acting .orb-core {
+  border-color: var(--accent-green);
+  box-shadow: var(--glow-green);
+}
+
+.orb-acting .orb-inner {
+  background: radial-gradient(circle, var(--accent-green), rgba(0, 255, 136, 0.4));
+}
+
+.orb-ripple {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-green);
+  animation: rippleOut 1s ease-out infinite;
+}
+
+.ripple-2 {
+  animation-delay: 0.5s;
+}
+
+@keyframes rippleOut {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* Speaking: warm rhythmic pulse */
+.orb-speaking .orb-core {
+  border-color: var(--accent-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.orb-speaking .orb-inner {
+  animation: speakingPulse 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes speakingPulse {
+  0% { transform: scale(0.9); }
+  100% { transform: scale(1.4); }
+}
+
+/* Error: red flash */
+.orb-error .orb-core {
+  border-color: var(--accent-red);
+  box-shadow: 0 0 30px rgba(255, 68, 102, 0.3);
+}
+
+.orb-error .orb-inner {
+  background: radial-gradient(circle, var(--accent-red), rgba(255, 68, 102, 0.3));
+  animation: errorFlash 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes errorFlash {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+/* Sleeping: dim */
+.orb-sleeping .orb-core {
+  opacity: 0.3;
+  border-color: var(--border-subtle);
+}
+
+.orb-sleeping .orb-inner {
+  opacity: 0.2;
+}
+
+/* ── Phase Label ─────────────────────────────────────────────────────────── */
+
+.phase-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--text-dim);
+  margin-top: -4px;
+}
+
+/* ── Current Text ────────────────────────────────────────────────────────── */
+
+.current-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 350px;
+  opacity: 0.8;
+  animation: fadeInText 0.3s ease;
+}
+
+@keyframes fadeInText {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 0.8; transform: translateY(0); }
+}
+
+/* ── Command Input ───────────────────────────────────────────────────────── */
+
+.command-input {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  gap: 8px;
+  transition: border-color 0.2s;
+}
+
+.command-input:focus-within {
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+.input-prefix {
+  color: var(--accent-cyan);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.command-input input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  font-size: 14px;
+}
+
+.command-input input::placeholder {
+  color: var(--text-dim);
+}
+
+/* ── Action Timeline ─────────────────────────────────────────────────────── */
+
+.action-timeline {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-subtle) transparent;
+}
+
+.timeline-empty {
+  color: var(--text-dim);
+  font-size: 12px;
+  text-align: center;
+  padding: 20px;
+}
+
+.action-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  animation: slideIn 0.3s ease;
+}
+
+.action-card.success {
+  border-left: 3px solid var(--accent-green);
+}
+
+.action-card.failed {
+  border-left: 3px solid var(--accent-red);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.action-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-badge {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.action-card.success .action-badge { color: var(--accent-green); }
+.action-card.failed .action-badge { color: var(--accent-red); }
+
+.action-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.confidence-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.confidence-badge.high { color: var(--accent-green); }
+.confidence-badge.medium { color: var(--accent-yellow); }
+.confidence-badge.low { color: var(--accent-red); }
+
+.action-target {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.action-message {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+.action-time {
+  font-size: 10px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+/* ── Status Bar ──────────────────────────────────────────────────────────── */
+
+.status-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.dot.connected {
+  background: var(--accent-green);
+  box-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
+}
+
+.dot.disconnected {
+  background: var(--accent-red);
+  box-shadow: 0 0 8px rgba(255, 68, 102, 0.5);
+}
+
+.mode-indicator {
+  font-weight: 600;
+  letter-spacing: 2px;
+}

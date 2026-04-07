@@ -1,0 +1,16 @@
+# RAX — Core Dependencies
+pydantic>=2.0,<3.0
+pydantic-settings>=2.0,<3.0
+rapidfuzz>=3.0,<4.0
+websockets>=12.0,<14.0
+httpx>=0.25,<1.0
+
+# RAX — Audio / AI (install as needed)
+# faster-whisper>=1.0      # Local STT (requires ctranslate2)
+# openwakeword>=0.6        # Wake word detection
+# sounddevice>=0.4         # Microphone access
+# numpy>=1.24              # Audio processing
+
+# RAX — Optional
+# piper-tts>=1.2           # Better local TTS voices
+# watchdog>=3.0            # Filesystem change monitoring
